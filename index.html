@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princy J — Python & Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050A14;--bg2:#0A1020;--card:#0D1526;--border:#1A2A40;
+  --accent:#00D4FF;--accent2:#7C3AED;--green:#00FF88;
+  --text:#E8F4FF;--muted:#5A7A9A;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+#cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:64px;background:rgba(5,10,20,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-display);font-weight:700;font-size:20px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-family:var(--font-mono);transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{width:100%}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 8% 80px}
+.available-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.25);border-radius:30px;padding:6px 16px;font-size:12px;color:var(--green);font-family:var(--font-mono);margin-bottom:24px;width:fit-content}
+.blink-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,136,0.4)}50%{opacity:.4;box-shadow:0 0 0 6px rgba(0,255,136,0)}}
+.hero h1{font-family:var(--font-display);font-size:clamp(40px,6vw,80px);font-weight:700;line-height:1.05;margin-bottom:8px;letter-spacing:-2px}
+.hero h1 .name{background:linear-gradient(135deg,#E8F4FF 0%,var(--accent) 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.typewriter-wrap{font-family:var(--font-mono);font-size:clamp(16px,2.5vw,22px);color:var(--accent);margin-bottom:24px;min-height:32px}
+#typewriter::after{content:'|';animation:cursor-blink .7s infinite}
+@keyframes cursor-blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{font-size:16px;color:var(--muted);max-width:540px;line-height:1.8;margin-bottom:40px}
+.voice-btn{display:inline-flex;align-items:center;gap:12px;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:14px 32px;border-radius:50px;font-family:var(--font-mono);font-size:14px;cursor:pointer;position:relative;overflow:hidden;transition:all .3s}
+.voice-btn:hover{background:rgba(0,212,255,0.08);box-shadow:0 0 30px rgba(0,212,255,0.2)}
+.pulse-ring{width:18px;height:18px;border-radius:50%;background:var(--accent);position:relative;flex-shrink:0}
+.pulse-ring::before,.pulse-ring::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--accent);animation:pulse-out 2s ease-out infinite}
+.pulse-ring::after{animation-delay:1s}
+@keyframes pulse-out{0%{transform:scale(1);opacity:1}100%{transform:scale(2);opacity:0}}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+.hero-tag{font-family:var(--font-mono);font-size:11px;padding:5px 14px;border-radius:4px;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,0.02);letter-spacing:.5px}
+section{position:relative;z-index:1;padding:100px 8%}
+.section-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+h2.section-title{font-family:var(--font-display);font-size:clamp(28px,4vw,48px);font-weight:700;margin-bottom:60px;letter-spacing:-1px}
+h2.section-title span{color:var(--accent)}
+#skills-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.cube-scene{perspective:800px;width:200px;height:200px;margin:0 auto}
+.cube{width:200px;height:200px;position:relative;transform-style:preserve-3d;animation:rotateCube 10s linear infinite}
+@keyframes rotateCube{0%{transform:rotateX(15deg) rotateY(0deg)}100%{transform:rotateX(15deg) rotateY(360deg)}}
+.cube-face{position:absolute;width:200px;height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:1px solid rgba(0,212,255,0.3);background:rgba(0,212,255,0.04);backdrop-filter:blur(10px);font-family:var(--font-mono)}
+.cube-face .face-icon{font-size:32px}
+.cube-face .face-label{font-size:13px;color:var(--accent);font-weight:500}
+.cube-face .face-items{font-size:10px;color:var(--muted);text-align:center;line-height:1.8}
+.cube-face.front{transform:translateZ(100px)}
+.cube-face.back{transform:rotateY(180deg) translateZ(100px)}
+.cube-face.right{transform:rotateY(90deg) translateZ(100px)}
+.cube-face.left{transform:rotateY(-90deg) translateZ(100px)}
+.cube-face.top{transform:rotateX(90deg) translateZ(100px)}
+.cube-face.bottom{transform:rotateX(-90deg) translateZ(100px)}
+.skills-list{display:flex;flex-direction:column;gap:16px}
+.skill-bar-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.skill-name{font-family:var(--font-mono);font-size:13px;color:var(--text)}
+.skill-pct{font-family:var(--font-mono);font-size:12px;color:var(--accent)}
+.skill-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;width:0;transition:width 1.5s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .3s;transform-style:preserve-3d;will-change:transform}
+.project-card:hover{border-color:var(--accent)}
+.project-top{padding:28px 28px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.project-emoji{font-size:36px}
+.project-status{font-family:var(--font-mono);font-size:10px;padding:4px 10px;border-radius:20px;background:rgba(0,255,136,0.1);color:var(--green);border:1px solid rgba(0,255,136,0.2);letter-spacing:.5px}
+.project-body{padding:20px 28px 28px}
+.project-body h3{font-family:var(--font-display);font-size:18px;font-weight:600;margin-bottom:10px}
+.project-body p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.project-stack{display:flex;gap:8px;flex-wrap:wrap}
+.stack-tag{font-family:var(--font-mono);font-size:10px;padding:3px 10px;border-radius:4px;background:rgba(124,58,237,0.12);color:#A78BFA;border:1px solid rgba(124,58,237,0.2)}
+#experience{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent)}
+.tl-item{position:relative;padding:0 0 48px 32px;opacity:0;transform:translateX(-30px);transition:opacity .7s,transform .7s}
+.tl-item.visible{opacity:1;transform:translateX(0)}
+.tl-dot{position:absolute;left:-39px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 12px rgba(0,212,255,0.4)}
+.tl-dot::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--accent)}
+.tl-date{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:1px;margin-bottom:6px}
+.tl-title{font-family:var(--font-display);font-size:17px;font-weight:600;margin-bottom:4px}
+.tl-company{font-size:13px;color:var(--accent2);margin-bottom:12px}
+.tl-points{list-style:none}
+.tl-points li{font-size:13px;color:var(--muted);padding:3px 0 3px 16px;position:relative;line-height:1.6}
+.tl-points li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:10px;top:5px}
+#contact{text-align:center}
+.contact-inner{max-width:620px;margin:0 auto}
+.contact-inner p{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:40px}
+.contact-grid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.contact-card{display:flex;align-items:center;gap:10px;padding:14px 24px;border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text);font-size:13px;background:var(--card);transition:border-color .3s,transform .2s;font-family:var(--font-mono)}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.floating-social{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:16px}
+.social-link{width:40px;height:40px;border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;background:var(--card);transition:border-color .2s,transform .2s}
+.social-link:hover{border-color:var(--accent);transform:scale(1.1)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+footer{text-align:center;padding:32px;border-top:1px solid var(--border);color:var(--muted);font-family:var(--font-mono);font-size:12px;position:relative;z-index:1;letter-spacing:.5px}
+.glow-line{height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.3}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero{padding:100px 6% 60px}
+  section{padding:70px 6%}
+  .skills-layout{grid-template-columns:1fr;gap:40px}
+  .floating-social{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="particles"></canvas>
+
+<div class="floating-social">
+  <a href="mailto:jesurajaprincy@gmail.com" class="social-link">📧</a>
+  <a href="https://github.com/Princy23-gif" target="_blank" class="social-link">💻</a>
+  <a href="https://linkedin.com/in/princy-j-94845724b/" target="_blank" class="social-link">🔗</a>
+  <a href="tel:+916382428310" class="social-link">📞</a>
+</div>
+
+<nav>
+  <div class="nav-logo">Princy J</div>
+  <ul class="nav-links">
+    <li><a href="#skills-section">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="available-badge reveal">
+    <span class="blink-dot"></span>
+    Open to Full-Time Opportunities
+  </div>
+  <h1 class="reveal"><span class="name">Princy J</span></h1>
+  <div class="typewriter-wrap reveal"><span id="typewriter"></span></div>
+  <p class="hero-desc reveal">MCA Graduate passionate about AI, Python, and Full Stack Development. I build intelligent web apps, REST APIs, and NLP-powered tools using Python, Flask, Django and React. 3 internships. Real deployed projects.</p>
+  <button class="voice-btn reveal" onclick="speakIntro()" id="voiceBtn">
+    <span class="pulse-ring"></span>
+    <span id="voiceIcon">🔊</span>
+    <span id="voiceLabel">Meet Princy ▶</span>
+  </button>
+  <div class="hero-tags reveal">
+    <span class="hero-tag">Python</span><span class="hero-tag">Flask</span>
+    <span class="hero-tag">Django</span><span class="hero-tag">React</span>
+    <span class="hero-tag">MongoDB</span><span class="hero-tag">NLP</span>
+    <span class="hero-tag">REST API</span><span class="hero-tag">Azure Cloud</span>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<section id="skills-section">
+  <div class="section-eyebrow reveal">Technical Arsenal</div>
+  <h2 class="section-title reveal">My <span>Skills</span></h2>
+  <div class="skills-layout">
+    <div class="reveal">
+      <div class="cube-scene">
+        <div class="cube">
+          <div class="cube-face front"><div class="face-icon">🐍</div><div class="face-label">Backend</div><div class="face-items">Python · Flask<br>Django · REST API</div></div>
+          <div class="cube-face back"><div class="face-icon">⚛️</div><div class="face-label">Frontend</div><div class="face-items">React · HTML<br>CSS · TailwindCSS</div></div>
+          <div class="cube-face right"><div class="face-icon">🗄️</div><div class="face-label">Database</div><div class="face-items">MongoDB · MySQL<br>Oracle · PL/SQL</div></div>
+          <div class="cube-face left"><div class="face-icon">🤖</div><div class="face-label">AI / NLP</div><div class="face-items">Text Processing<br>Sentiment Analysis</div></div>
+          <div class="cube-face top"><div class="face-icon">☁️</div><div class="face-label">Cloud</div><div class="face-items">Microsoft Azure<br>Fundamentals</div></div>
+          <div class="cube-face bottom"><div class="face-icon">🔧</div><div class="face-label">Core</div><div class="face-items">MVC · CRUD<br>Problem Solving</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="skills-list reveal" id="skillBars">
+      <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-name">Python</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-width="92"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-name">Flask / Django</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-name">React / Frontend</span><span class="skill-pct">78%</span></div><div class="skill-track"><div class="skill-fill" data-width="78"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-name">MongoDB / MySQL</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-width="82"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-name">NLP / AI</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-name">REST APIs</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<section id="projects">
+  <div class="section-eyebrow reveal">What I've built</div>
+  <h2 class="section-title reveal">Featured <span>Projects</span></h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-top"><span class="project-emoji">🧬</span><span class="project-status">FEATURED</span></div>
+      <div class="project-body"><h3>AI Allergy Detection System</h3><p>AI-powered web app detecting allergies via voice, chat, and image inputs with Tamil multilingual support. Built with Flask and MongoDB.</p><div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Flask</span><span class="stack-tag">MongoDB</span><span class="stack-tag">NLP</span><span class="stack-tag">JavaScript</span></div></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-top"><span class="project-emoji">📝</span><span class="project-status">NLP TOOL</span></div>
+      <div class="project-body"><h3>AI Text Processor</h3><p>NLP-powered tool automating text summarization, sentiment analysis, and keyword extraction — reducing manual review effort significantly.</p><div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">NLP</span><span class="stack-tag">Flask</span><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span></div></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-top"><span class="project-emoji">🎩</span><span class="project-status">IoT</span></div>
+      <div class="project-body"><h3>IoT Luminosity Hat</h3><p>Arduino-based assistive wearable for visually impaired users with ultrasonic sensors and audio alerts for obstacle detection and mobility.</p><div class="project-stack"><span class="stack-tag">IoT</span><span class="stack-tag">Arduino</span><span class="stack-tag">Python</span><span class="stack-tag">Sensors</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<section id="experience">
+  <div class="section-eyebrow reveal">Work History</div>
+  <h2 class="section-title reveal">Internship <span>Timeline</span></h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">NOV 2025 – MAR 2026</div><div class="tl-title">Full Stack Development Intern</div><div class="tl-company">Neptunix Technology · Madurai, India</div><ul class="tl-points"><li>Worked on live web and application development projects as part of the Full Stack team</li><li>Built frontend and backend features, database integration, API handling, and deployment workflows</li></ul></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">MAY 2025 – JUN 2025</div><div class="tl-title">Python Development Intern</div><div class="tl-company">Tarcin Robotic LLP · Madurai, India</div><ul class="tl-points"><li>Built AI Text Processor using Python and NLP — automated summarization, sentiment analysis, keyword extraction</li><li>Completed Microsoft Azure Cloud Fundamentals certification</li></ul></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">JUL 2024 – SEP 2024</div><div class="tl-title">Full Stack Development Intern</div><div class="tl-company">Marcello Tech (AICTE) · Remote, Tiruchirappalli</div><ul class="tl-points"><li>Trained in Python, Django, React, and relational databases</li><li>Contributed to frontend and backend feature development across multiple projects</li></ul></div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow reveal">Get in touch</div>
+    <h2 class="section-title reveal">Let's <span>Work Together</span></h2>
+    <p class="reveal">Looking for a Python developer, full stack web app, or AI-powered tool? Open for freelance projects and full-time roles!</p>
+    <div class="contact-grid reveal">
+      <a href="mailto:jesurajaprincy@gmail.com" class="contact-card">📧 jesurajaprincy@gmail.com</a>
+      <a href="tel:+916382428310" class="contact-card">📞 6382428310</a>
+      <a href="https://github.com/Princy23-gif" target="_blank" class="contact-card">💻 GitHub</a>
+      <a href="https://linkedin.com/in/princy-j-94845724b/" target="_blank" class="contact-card">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Princy J · Python & Full Stack Developer · Madurai, India</footer>
+
+<script>
+// ══════════════════════════════════════
+// 1. CUSTOM CURSOR
+// ══════════════════════════════════════
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { cx=e.clientX; cy=e.clientY; cursor.style.left=cx+'px'; cursor.style.top=cy+'px'; });
+(function loop(){ rx+=(cx-rx)*.15; ry+=(cy-ry)*.15; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
+document.querySelectorAll('a,button,.project-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';});
+});
+
+// ══════════════════════════════════════
+// 2. PARTICLES
+// ══════════════════════════════════════
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let W,H,parts=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;}
+resize(); window.addEventListener('resize',resize);
+class P{
+  constructor(){this.r();}
+  r(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;this.o=Math.random()*.5+.1;}
+  u(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.r();}
+  d(){ctx.beginPath();ctx.arc(this.x,this.y,1.2,0,Math.PI*2);ctx.fillStyle=`rgba(0,212,255,${this.o})`;ctx.fill();}
+}
+for(let i=0;i<120;i++)parts.push(new P());
+let mx=W/2,my=H/2;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  parts.forEach(p=>{
+    p.u();p.d();
+    parts.forEach(q=>{
+      const d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<120){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(0,212,255,${.12*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke();}
+    });
+    const md=Math.hypot(p.x-mx,p.y-my);
+    if(md<150){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.strokeStyle=`rgba(124,58,237,${.25*(1-md/150)})`;ctx.lineWidth=.5;ctx.stroke();}
+  });
+  requestAnimationFrame(loop);
+})();
+
+// ══════════════════════════════════════
+// 3. TYPEWRITER
+// ══════════════════════════════════════
+const phrases=['AI Developer 🤖','Python Full Stack Developer 💻','Machine Learning Enthusiast 🧠','Flask & Django Developer ⚙️','Open to Work 💼'];
+let pi=0,ci=0,del=false;
+const tw=document.getElementById('typewriter');
+function type(){
+  const w=phrases[pi];
+  if(!del){tw.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(type,1800);return;}}
+  else{tw.textContent=w.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
+  setTimeout(type,del?60:100);
+}
+type();
+
+// ══════════════════════════════════════
+// 4. FEMALE VOICE — Using Google TTS
+// ══════════════════════════════════════
+const introText = "Hi there! I am Princy J, an MCA graduate from Fatima College, Madurai. I am a Python and Full Stack Developer skilled in Flask, Django, React, and MongoDB. I have completed three internships where I built real-world web applications, REST APIs, and AI powered NLP tools. My flagship project is an AI Allergy Detection System that uses voice, image, and chat inputs with Tamil language support. I am currently available for freelance work and full time opportunities. Feel free to explore my portfolio and contact me. I would love to work with you!";
+
+let audioObj = null;
+let isPlaying = false;
+
+function speakIntro(){
+  const lbl  = document.getElementById('voiceLabel');
+  const icon = document.getElementById('voiceIcon');
+
+  // If already playing — stop it
+  if(isPlaying){
+    if(audioObj){ audioObj.pause(); audioObj.currentTime=0; audioObj=null; }
+    isPlaying = false;
+    lbl.textContent  = 'Meet Princy ▶';
+    icon.textContent = '🔊';
+    return;
+  }
+
+  // Use Google Translate TTS — guaranteed female voice
+  // Split text into chunks (Google TTS has 200 char limit)
+  const chunks = splitText(introText, 180);
+  let index = 0;
+
+  lbl.textContent  = '⏸ Pause';
+  icon.textContent = '🔈';
+  isPlaying = true;
+
+  function playChunk(){
+    if(!isPlaying || index >= chunks.length){
+      isPlaying = false;
+      lbl.textContent  = 'Meet Princy ▶';
+      icon.textContent = '🔊';
+      return;
+    }
+    const chunk = encodeURIComponent(chunks[index]);
+    // Google Translate TTS — female voice, Indian English
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${chunk}&tl=en-in&client=tw-ob`;
+    audioObj = new Audio(url);
+    audioObj.onended = () => { index++; playChunk(); };
+    audioObj.onerror = () => {
+      // If Google TTS fails, fallback to browser speech
+      fallbackVoice();
+    };
+    audioObj.play().catch(()=>{ fallbackVoice(); });
+  }
+
+  playChunk();
+}
+
+function splitText(text, maxLen){
+  const words = text.split(' ');
+  const chunks = [];
+  let current = '';
+  words.forEach(word => {
+    if((current + ' ' + word).trim().length <= maxLen){
+      current = (current + ' ' + word).trim();
+    } else {
+      if(current) chunks.push(current);
+      current = word;
+    }
+  });
+  if(current) chunks.push(current);
+  return chunks;
+}
+
+function fallbackVoice(){
+  // Browser Web Speech API fallback
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const lbl  = document.getElementById('voiceLabel');
+  const icon = document.getElementById('voiceIcon');
+
+  function doSpeak(){
+    const voices = synth.getVoices();
+    const female =
+      voices.find(v=>v.name==='Google UK English Female') ||
+      voices.find(v=>v.name.includes('Zira')) ||
+      voices.find(v=>v.name==='Samantha') ||
+      voices.find(v=>v.name.toLowerCase().includes('female')) ||
+      voices.find(v=>v.lang==='en-IN') ||
+      voices.find(v=>v.lang.startsWith('en'));
+
+    const u = new SpeechSynthesisUtterance(introText);
+    if(female) u.voice = female;
+    u.rate = 0.88; u.pitch = 1.5; u.volume = 1;
+    u.onend = ()=>{ isPlaying=false; lbl.textContent='Meet Princy ▶'; icon.textContent='🔊'; };
+    isPlaying = true;
+    synth.speak(u);
+  }
+
+  if(synth.getVoices().length===0){ synth.onvoiceschanged=()=>{ synth.onvoiceschanged=null; doSpeak(); }; }
+  else doSpeak();
+}
+
+// ══════════════════════════════════════
+// 5. SCROLL REVEAL
+// ══════════════════════════════════════
+const obs = new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ══════════════════════════════════════
+// 6. SKILL BARS
+// ══════════════════════════════════════
+const bObs = new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.skill-fill').forEach(b=>b.style.width=b.dataset.width+'%');bObs.unobserve(e.target);}});},{threshold:.3});
+bObs.observe(document.getElementById('skillBars'));
+
+// ══════════════════════════════════════
+// 7. 3D TILT CARDS
+// ══════════════════════════════════════
+document.querySelectorAll('.project-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    const rx2=-((y-r.height/2)/(r.height/2))*12;
+    const ry2=((x-r.width/2)/(r.width/2))*12;
+    card.style.transform=`perspective(800px) rotateX(${rx2}deg) rotateY(${ry2}deg) scale(1.04)`;
+    card.style.boxShadow=`${-ry2}px ${rx2}px 30px rgba(0,212,255,0.15)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.boxShadow='';});
+});
+
+// ══════════════════════════════════════
+// 8. TIMELINE ANIMATION
+// ══════════════════════════════════════
+const tObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.2});
+document.querySelectorAll('.tl-item').forEach((item,i)=>{item.style.transitionDelay=`${i*.2}s`;tObs.observe(item);});
+</script>
+</body>
+</html>
